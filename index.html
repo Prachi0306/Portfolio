@@ -8,6 +8,13 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Devicon CDN for authentic logos -->
     <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+    <style>
+        #skills .skills-container { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; max-width: 900px; margin: 0 auto; }
+        #skills .skill-card { min-width: 0; min-height: 140px; padding: 2rem .5rem; }
+        #skills .skill-card h3 { font-size: clamp(11px, 3vw, 17px); overflow-wrap: anywhere; }
+        .contact-card.email-card { width: auto; min-width: min(300px, 100%); max-width: 100%; }
+        .contact-card.email-card p { font-size: clamp(12px, 3.6vw, 16px); white-space: nowrap; }
+    </style>
 </head>
 <body>
     <header class="header">
@@ -58,33 +65,20 @@
     <section class="skills" id="skills">
         <h2 class="heading" style="font-size: 3rem; margin-bottom: 3rem;">Technical Skills</h2>
 
-        <h3 class="skill-subheading">Programming Languages</h3>
         <div class="skills-container">
             <div class="skill-card"><i class="devicon-cplusplus-plain colored"></i><h3>C++</h3></div>
             <div class="skill-card"><i class="devicon-c-plain colored"></i><h3>C</h3></div>
             <div class="skill-card"><i class="devicon-python-plain colored"></i><h3>Python</h3></div>
             <div class="skill-card"><i class="devicon-javascript-plain colored"></i><h3>JavaScript (ES6+)</h3></div>
             <div class="skill-card"><i class="devicon-mysql-plain colored"></i><h3>SQL</h3></div>
-        </div>
-
-        <h3 class="skill-subheading">Frontend Development</h3>
-        <div class="skills-container">
             <div class="skill-card"><i class="devicon-react-original colored"></i><h3>React.js</h3></div>
             <div class="skill-card"><i class="devicon-tailwindcss-original colored"></i><h3>Tailwind CSS</h3></div>
             <div class="skill-card"><i class="fas fa-chart-bar"></i><h3>Recharts</h3></div>
-        </div>
-
-        <h3 class="skill-subheading">Backend Development</h3>
-        <div class="skills-container">
             <div class="skill-card"><i class="devicon-nodejs-plain colored"></i><h3>Node.js</h3></div>
             <div class="skill-card"><i class="devicon-express-original"></i><h3>Express.js</h3></div>
             <div class="skill-card"><i class="fas fa-code"></i><h3>REST APIs</h3></div>
             <div class="skill-card"><i class="fas fa-shield-alt"></i><h3>JWT</h3></div>
             <div class="skill-card"><i class="fas fa-user-lock"></i><h3>RBAC</h3></div>
-        </div>
-
-        <h3 class="skill-subheading">Databases</h3>
-        <div class="skills-container">
             <div class="skill-card"><i class="devicon-mongodb-plain colored"></i><h3>MongoDB</h3></div>
             <div class="skill-card"><i class="devicon-mysql-plain colored"></i><h3>MySQL</h3></div>
             <div class="skill-card"><i class="fas fa-database"></i><h3>MongoDB Atlas</h3></div>
@@ -93,7 +87,6 @@
 
         <h2 class="heading" style="font-size: 3rem; margin: 5rem 0 3rem;">Technologies</h2>
 
-        <h3 class="skill-subheading">Tools &amp; Technologies</h3>
         <div class="skills-container">
             <div class="skill-card"><i class="devicon-git-plain colored"></i><h3>Git</h3></div>
             <div class="skill-card"><i class="devicon-github-original colored"></i><h3>GitHub</h3></div>
@@ -103,10 +96,6 @@
             <div class="skill-card"><i class="fas fa-cloud"></i><h3>Render</h3></div>
             <div class="skill-card"><i class="devicon-vscode-plain colored"></i><h3>VS Code</h3></div>
             <div class="skill-card"><i class="fas fa-file-word" style="color: #2b579a;"></i><h3>MS Office</h3></div>
-        </div>
-
-        <h3 class="skill-subheading">File &amp; Media Handling</h3>
-        <div class="skills-container">
             <div class="skill-card"><i class="fas fa-file-upload"></i><h3>Multer</h3></div>
             <div class="skill-card"><i class="fas fa-cloud-upload-alt"></i><h3>Cloudinary</h3></div>
         </div>
@@ -117,7 +106,7 @@
         <div class="timeline">
             <div class="timeline-item left">
                 <div class="timeline-content">
-                    <span class="timeline-date">October 2026 - December 2026 (Completed)</span>
+                    <span class="timeline-date">October 2026 - December 2026</span>
                     <h3>Full Stack Developer Intern</h3>
                     <h4>Calyp Innovations</h4>
                     <p>
@@ -132,6 +121,7 @@
             </div>
             <div class="timeline-item right">
                 <div class="timeline-content">
+                    <span class="timeline-date">3 Weeks</span>
                     <h3>Web Development Intern</h3>
                     <h4>InAmigos Foundation</h4>
                     <p>
@@ -144,7 +134,7 @@
             </div>
             <div class="timeline-item left">
                 <div class="timeline-content">
-                    <span class="timeline-date">November 2025 - Present</span>
+                    <span class="timeline-date">October 2025 - November 2026</span>
                     <h3>Event Coordinator</h3>
                     <h4>Google Developer Group (GDG), IIIT Bhopal</h4>
                     <p>
@@ -187,7 +177,6 @@
                 </ul>
                 <div class="btn-box">
                     <a href="https://task-management-seven-blush.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn">Live Demo</a>
-                    <a href="https://github.com/Prachi0306/Task-Management" target="_blank" rel="noopener noreferrer" class="btn secondary">GitHub</a>
                 </div>
             </div>
             <div class="project-card-new">
@@ -204,7 +193,6 @@
                 </ul>
                 <div class="btn-box">
                     <a href="https://coding-contest-analytics.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn">Live Demo</a>
-                    <a href="https://github.com/Prachi0306/coding-contest-analytics" target="_blank" rel="noopener noreferrer" class="btn secondary">GitHub</a>
                 </div>
             </div>
         </div>
@@ -241,7 +229,7 @@
     <section class="contact" id="contact">
         <h2 class="heading">Contact Me</h2>
         <div class="contact-container">
-            <a href="mailto:prachipatidar8487@gmail.com" class="contact-card email-card"><i class="fas fa-envelope"></i><p>prachipatidar8487@gmail.com</p></a>
+            <a href="mailto:prachipatidar8487@gmail.com" class="contact-card email-card"><i class="fas fa-envelope"></i><p style="white-space: nowrap !important;">prachipatidar8487@gmail.com</p></a>
             <a href="tel:+919424084875" class="contact-card"><i class="fas fa-phone-alt" style="transform: scaleX(-1);"></i><p>+91 9424084875</p></a>
             <div class="contact-card"><i class="fas fa-map-marker-alt"></i><p>Madhya Pradesh, India</p></div>
         </div>
