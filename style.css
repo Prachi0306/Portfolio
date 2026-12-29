@@ -776,3 +776,182 @@ section {
         font-size: 3rem;
     }
 }
+
+/* ==============================
+   Portfolio Update Adjustments
+   Append at the end of style.css
+   ============================== */
+
+/* Skills - Support longer category cards */
+.skills-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 2.5rem;
+    align-items: stretch;
+}
+
+.skill-card {
+    width: 100%;
+    height: auto;
+    min-height: 180px;
+    padding: 2.5rem 2rem;
+    justify-content: flex-start;
+    text-align: center;
+}
+
+.skill-card i {
+    font-size: 4rem;
+    margin-bottom: 1.2rem;
+}
+
+.skill-card h3 {
+    font-size: 1.7rem;
+    line-height: 1.4;
+}
+
+/* If skill categories contain descriptions or technology lists */
+.skill-card p {
+    font-size: 1.4rem;
+    line-height: 1.7;
+    color: var(--text-color);
+    margin-top: 0.8rem;
+}
+
+/* Projects - Responsive cards */
+.projects-container {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    align-items: stretch;
+}
+
+.project-card-new {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.project-points {
+    margin-bottom: 2rem;
+}
+
+/* Project buttons - if your HTML uses .btn-box */
+.project-card-new .btn-box {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: auto;
+    padding-top: 1.5rem;
+}
+
+.project-card-new .btn {
+    font-size: 1.4rem;
+    padding: 1rem 1.8rem;
+}
+
+/* Achievements - Prevent narrow cards */
+.achievements-container {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    align-items: stretch;
+}
+
+.achievement-card {
+    height: 100%;
+}
+
+/* Experience - Prevent content overflow */
+.timeline-content {
+    overflow-wrap: anywhere;
+}
+
+.timeline-content p {
+    line-height: 1.7;
+}
+
+/* Contact cards */
+.contact-card {
+    overflow-wrap: anywhere;
+}
+
+.contact-card a {
+    word-break: break-word;
+}
+
+/* Custom cursor */
+[data-cursor-dot],
+[data-cursor-outline] {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+}
+
+/* Scroll to top */
+.scroll-top {
+    text-decoration: none;
+}
+
+/* Tablet and mobile */
+@media (max-width: 768px) {
+    .skills-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.5rem;
+    }
+
+    .skill-card {
+        min-height: 160px;
+        padding: 2rem 1.2rem;
+    }
+
+    .projects-container,
+    .achievements-container {
+        grid-template-columns: 1fr;
+    }
+
+    .project-card-new {
+        padding: 2.2rem;
+    }
+
+    .timeline-item {
+        padding-right: 1rem;
+    }
+
+    .timeline-content {
+        padding: 1.8rem;
+    }
+
+    .home-content .btn-box {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 450px) {
+    .skills-container {
+        grid-template-columns: 1fr;
+    }
+
+    .skill-card {
+        min-height: auto;
+    }
+
+    .project-header {
+        gap: 1rem;
+    }
+
+    .project-header h3 {
+        font-size: 1.9rem;
+    }
+
+    .project-card-new .btn-box {
+        flex-direction: column;
+    }
+
+    .project-card-new .btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .heading {
+        font-size: 3rem;
+    }
+}

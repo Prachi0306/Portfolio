@@ -1,66 +1,83 @@
-/* Toggle Icon Navbar */
-let menuIcon = document.querySelector('#menu-icon');
-let navbar = document.querySelector('.navbar');
+/* Mobile Navbar */
+const menuIcon = document.querySelector('#menu-icon');
+const navbar = document.querySelector('.navbar');
 
-menuIcon.onclick = () => {
-    menuIcon.classList.toggle('fa-x');
-    navbar.classList.toggle('active');
-};
-
-/* Scroll Sections Active Link */
-let sections = document.querySelectorAll('section');
-let navLinks = document.querySelectorAll('header nav a');
-
-window.onscroll = () => {
-    sections.forEach(sec => {
-        let top = window.scrollY;
-        let offset = sec.offsetTop - 150;
-        let height = sec.offsetHeight;
-        let id = sec.getAttribute('id');
-
-        if (top >= offset && top < offset + height) {
-            navLinks.forEach(links => {
-                links.classList.remove('active');
-                document.querySelector('header nav a[href*=' + id + ']').classList.add('active');
-            });
-        };
+if (menuIcon && navbar) {
+    menuIcon.addEventListener('click', () => {
+        menuIcon.classList.toggle('fa-x');
+        navbar.classList.toggle('active');
     });
 
-    /* Sticky Navbar */
-    let header = document.querySelector('header');
-    header.classList.toggle('sticky', window.scrollY > 100);
+    // Close mobile menu after clicking a navigation link
+    navbar.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+            menuIcon.classList.remove('fa-x');
+            navbar.classList.remove('active');
+        });
+    });
+}
 
-    /* Remove toggle icon and navbar when click navbar link (scroll) */
-    menuIcon.classList.remove('fa-x');
-    navbar.classList.remove('active');
-};
+/* Active Navigation Link + Sticky Navbar + Scroll to Top */
+const sections = document.querySelectorAll('section');
+const navLinks = document.querySelectorAll('header nav a');
+const header = document.querySelector('header');
+const scrollTopButton = document.querySelector('.scroll-top');
 
-/* Typed.js - Text Typing Effect */
-const typed = new Typed('.typing-name', {
-    strings: ['Prachi Patidar'],
-    typeSpeed: 100,
-    backSpeed: 60,
-    backDelay: 2000,
-    loop: false, // Don't loop, just type the name and stay
-    showCursor: true
-});
+function handleScroll() {
+    const scrollPosition = window.scrollY;
 
+    sections.forEach(section => {
+        const sectionTop = section.offsetTop - 150;
+        const sectionBottom = sectionTop + section.offsetHeight;
+        const sectionId = section.getAttribute('id');
 
-/* Custom Cursor Logic */
+        if (scrollPosition >= sectionTop && scrollPosition < sectionBottom) {
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+
+                if (link.getAttribute('href') === `#${sectionId}`) {
+                    link.classList.add('active');
+                }
+            });
+        }
+    });
+
+    if (header) {
+        header.classList.toggle('sticky', scrollPosition > 100);
+    }
+
+    if (scrollTopButton) {
+        scrollTopButton.classList.toggle('active', scrollPosition > 400);
+    }
+}
+
+window.addEventListener('scroll', handleScroll);
+handleScroll();
+
+/* Typed.js */
+if (document.querySelector('.typing-name') && typeof Typed !== 'undefined') {
+    new Typed('.typing-name', {
+        strings: ['Prachi Patidar'],
+        typeSpeed: 100,
+        backSpeed: 60,
+        backDelay: 2000,
+        loop: false,
+        showCursor: true
+    });
+}
+
+/* Custom Cursor */
 const cursorDot = document.querySelector('[data-cursor-dot]');
 const cursorOutline = document.querySelector('[data-cursor-outline]');
 
-window.addEventListener("mousemove", function (e) {
-    const posX = e.clientX;
-    const posY = e.clientY;
+if (cursorDot && cursorOutline) {
+    window.addEventListener('mousemove', event => {
+        const { clientX, clientY } = event;
 
-    cursorDot.style.left = `${posX}px`;
-    cursorDot.style.top = `${posY}px`;
+        cursorDot.style.left = `${clientX}px`;
+        cursorDot.style.top = `${clientY}px`;
 
-    // Outline follows with a slight delay using animate for smoothness
-    cursorOutline.animate({
-        left: `${posX}px`,
-        top: `${posY}px`
-    }, { duration: 500, fill: "forwards" });
-
-});
+        cursorOutline.style.left = `${clientX}px`;
+        cursorOutline.style.top = `${clientY}px`;
+    });
+}
